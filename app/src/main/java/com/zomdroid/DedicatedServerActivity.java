@@ -244,7 +244,7 @@ public final class DedicatedServerActivity extends AppCompatActivity {
         int label = phase.equals("running") ? R.string.ds_running : phase.equals("stopping") ? R.string.ds_stopping : phase.equals("failed") ? R.string.ds_failed : R.string.ds_starting;
         status.setText(getString(label) + " · " + b.getString("instance", "") + " / " + b.getString("profile", ""));
         status.setTextColor(phase.equals("failed") ? MaterialColors.getColor(this,
-                com.google.android.material.R.attr.colorError, 0xFFB00020) : normalStatusColor);
+                androidx.appcompat.R.attr.colorError, 0xFFB00020) : normalStatusColor);
         long seconds = b.getLong("uptime");
         status.append("\n" + getString(R.string.ds_uptime, String.format(java.util.Locale.ROOT, "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)));
         if (b.getBoolean("saving")) status.append("\n" + getString(R.string.ds_saving));
@@ -281,7 +281,7 @@ public final class DedicatedServerActivity extends AppCompatActivity {
                     status.setText(lifecycle.equals("clean") ? R.string.ds_stopped : lifecycle.isEmpty() ? R.string.ds_idle : R.string.ds_unconfirmed);
                     status.setTextColor(!lifecycle.isEmpty() && !lifecycle.equals("clean")
                             ? MaterialColors.getColor(DedicatedServerActivity.this,
-                                    com.google.android.material.R.attr.colorError, 0xFFB00020)
+                                    androidx.appcompat.R.attr.colorError, 0xFFB00020)
                             : normalStatusColor);
                     String error = readTail(new File(instance.getHomePath(), "coop-probe/dedicated-error.txt"), 2000);
                     if (!error.isEmpty()) status.append("\n" + error);
