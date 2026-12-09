@@ -1,7 +1,11 @@
 package com.zomdroid;
 
 public class C {
-    public static final String STORAGE_PROVIDER_AUTHORITY = "com.zomdroid.STORAGE_PROVIDER_AUTHORITY";
+    // Prefixed with this build's application id so the authority never collides with the
+    // original app's DocumentsProvider when both are installed side by side. Must stay in
+    // sync with the "${applicationId}.STORAGE_PROVIDER_AUTHORITY" in AndroidManifest.xml.
+    public static final String STORAGE_PROVIDER_AUTHORITY =
+            BuildConfig.APPLICATION_ID + ".STORAGE_PROVIDER_AUTHORITY";
 
     /**
      * On-disk cache of ETC2-compressed textures, one file per texture, named by content hash.

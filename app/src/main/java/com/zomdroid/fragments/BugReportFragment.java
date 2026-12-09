@@ -142,7 +142,7 @@ public class BugReportFragment extends Fragment {
                     try (OutputStream out = new FileOutputStream(zip)) {
                         InstallerService.writeLogReportZip(app, instance, out);
                     }
-                    if (zip.length() > 0) attach = FileProvider.getUriForFile(app, "com.zomdroid.fileprovider", zip);
+                    if (zip.length() > 0) attach = FileProvider.getUriForFile(app, BuildConfig.APPLICATION_ID + ".fileprovider", zip);
                 }
             } catch (Throwable t) {
                 attach = null;   // no logs: the text report still goes

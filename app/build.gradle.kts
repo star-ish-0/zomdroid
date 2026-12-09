@@ -55,7 +55,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zomdroid"
+        // Fork identity: the id stays off the upstream "com.zomdroid" so this build installs
+        // alongside the original app. The Java namespace must keep matching the sources (R class,
+        // JNI classes), so it deliberately remains "com.zomdroid".
+        applicationId = "io.github.starish0.zomdroid"
         minSdk = 30
         targetSdk = 35
         versionCode = 155
@@ -88,7 +91,7 @@ android {
         val variant = this
         outputs.all {
             val outputImpl = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            outputImpl.outputFileName = "zomdroid-${variant.buildType.name}-${variant.versionName}.apk"
+            outputImpl.outputFileName = "zomdroid-material-expressive-${variant.buildType.name}-${variant.versionName}.apk"
         }
     }
 
