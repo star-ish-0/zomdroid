@@ -194,6 +194,7 @@ public enum SuggestedPreset {
             @Override public String getJvmArgs() { return jvmArgs; }
             @Override public String getEnvVars() { return withShrink("", shrink); }
             @Override public float getRenderScale() { return RENDER_SCALE; }
+            @Override public Resolution getResolution() { return null; }
             @Override public boolean isDebug() { return false; }
             @Override public boolean isMemorySaver() { return saver; }
             @Override public boolean isQuickSaveBackup() { return false; }
@@ -253,9 +254,12 @@ public enum SuggestedPreset {
         if (!jvmArgs.equals(prefs.getJvmArgs()))
             changes.add(context.getString(R.string.preset_change_jvm_args));
 
-        if (Math.abs(prefs.getRenderScale() - RENDER_SCALE) > 0.001f)
+        // A direct resolution the player picked is replaced by the preset's scale (setRenderScale
+        // clears it), so that counts as a change however close the numbers are.
+        if (prefs.getResolution() != null || Math.abs(prefs.getRenderScale() - RENDER_SCALE) > 0.001f)
             changes.add(context.getString(R.string.preset_change_render_scale,
-                    percent(prefs.getRenderScale()), percent(RENDER_SCALE)));
+                    describeRender(context, prefs.getResolution(), prefs.getRenderScale()),
+                    describeRender(context, null, RENDER_SCALE)));
 
         LauncherPreferences.VulkanDriver driver = resolveDriver(prefs);
         if (driver != null && prefs.getVulkanDriver() != driver)
@@ -324,8 +328,15 @@ public enum SuggestedPreset {
         return SHRINK_KEY + "=" + value; // a mode typed by hand - show it verbatim
     }
 
-    private static String percent(float scale) {
-        return String.format(Locale.US, "%d%%", Math.round(scale * 100));
+    /**
+     * The size the game would be drawn at on this device for a setting, worded as a resolution
+     * ("1560\u00d7702 (20:9)"), never as a percentage: a scale means nothing until it is multiplied
+     * by the screen. The game is always landscape, so the long side is the width.
+     */
+    public static String describeRender(Context context, Resolution resolution, float scale) {
+        int[] screen = ScreenSize.landscape(context);
+        RenderGeometry g = RenderGeometry.compute(screen[0], screen[1], resolution, scale);
+        return Resolution.describe(g.bufWidth, g.bufHeight);
     }
 
     private static boolean equal(String a, String b) {

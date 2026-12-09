@@ -60,7 +60,12 @@ public class InputControlsView extends View {
     private boolean overlayHidden = false;
     private boolean isKeyboardConnected = false;
     private KeyboardToggleListener keyboardToggleListener;
-    private float renderScale = 1f;
+    // Where the game's surface sits inside this view and how its buffer maps to screen pixels.
+    // The default is the whole view at 1:1 (viewportWidth < 0 means "the whole view"); the game
+    // sets it when the picture is shown with black bars or stretched (GameActivity).
+    private float viewportLeft = 0f, viewportTop = 0f;
+    private float viewportWidth = -1f, viewportHeight = -1f;
+    private float scaleX = 1f, scaleY = 1f;
 
     private ElementSettingsController elementSettingsController;
 
@@ -615,9 +620,51 @@ public class InputControlsView extends View {
         return isKeyboardConnected;
     }
 
+    /** The surface covers the whole view and its buffer is this fraction of it (the old scale). */
     public void setRenderScale(float rs) {
         if (rs <= 0f) rs = 1f;
-        this.renderScale = rs;
+        setGameViewport(0f, 0f, -1f, -1f, rs, rs);
+    }
+
+    /**
+     * Where the game's surface is inside this view (left/top/width/height in this view's pixels;
+     * width or height below 0 means the whole view) and how many buffer pixels one of its pixels
+     * is, per axis. The mouse elements use it to turn their cursor into game coordinates.
+     */
+    public void setGameViewport(float left, float top, float width, float height,
+                                float bufferPerPixelX, float bufferPerPixelY) {
+        this.viewportLeft = left;
+        this.viewportTop = top;
+        this.viewportWidth = width;
+        this.viewportHeight = height;
+        this.scaleX = bufferPerPixelX > 0f ? bufferPerPixelX : 1f;
+        this.scaleY = bufferPerPixelY > 0f ? bufferPerPixelY : 1f;
+    }
+
+    public float getViewportLeft() {
+        return viewportLeft;
+    }
+
+    public float getViewportTop() {
+        return viewportTop;
+    }
+
+    public float getViewportWidth() {
+        return viewportWidth < 0f ? getWidth() : viewportWidth;
+    }
+
+    public float getViewportHeight() {
+        return viewportHeight < 0f ? getHeight() : viewportHeight;
+    }
+
+    /** A cursor x in this view's pixels as the game's buffer x. */
+    public double toGameX(double x) {
+        return (x - viewportLeft) * scaleX;
+    }
+
+    /** A cursor y in this view's pixels as the game's buffer y. */
+    public double toGameY(double y) {
+        return (y - viewportTop) * scaleY;
     }
 
     /**
@@ -633,8 +680,9 @@ public class InputControlsView extends View {
         return vibrateOnTouch;
     }
 
+    /** Buffer pixels per screen pixel along x; the render scale while the picture is not stretched. */
     public float getRenderScale() {
-        return renderScale;
+        return scaleX;
     }
 
     public List<AbstractControlElement> getControlElements() {

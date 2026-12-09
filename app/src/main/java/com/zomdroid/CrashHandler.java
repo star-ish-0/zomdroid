@@ -1,7 +1,8 @@
 package com.zomdroid;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.DocumentsContract;
@@ -85,7 +86,7 @@ public class CrashHandler {
         if (activity == null) System.exit(1);
 
         activity.runOnUiThread(() -> {
-            AlertDialog dialog = new AlertDialog.Builder(activity)
+            AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
                     .setTitle(R.string.dialog_title_fatal_error)
                     .setMessage(R.string.app_aborted)
                     .setCancelable(false)

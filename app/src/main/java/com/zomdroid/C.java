@@ -78,6 +78,10 @@ public class C {
             // versionName the release notes were last shown for (or recorded silently on a fresh
             // install). Differing from BuildConfig.VERSION_NAME means an update happened.
             public static final String RELEASE_NOTES_SHOWN_FOR = "releaseNotesShownFor";
+            // Material You: take the colours from the wallpaper (Android 12+). A plain boolean in
+            // its own key rather than in LauncherPreferences, because the theme is chosen before
+            // an activity exists, earlier than that singleton is guaranteed to be loaded.
+            public static final String DYNAMIC_COLOR = "dynamicColor";
         }
     }
 }

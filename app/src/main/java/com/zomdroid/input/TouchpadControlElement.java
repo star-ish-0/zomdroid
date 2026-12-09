@@ -92,8 +92,8 @@ public class TouchpadControlElement extends AbstractControlElement {
                 downTime = System.currentTimeMillis();
 
                 if (cursorX < 0) {
-                    cursorX = parentView.getWidth()  / 2.0;
-                    cursorY = parentView.getHeight() / 2.0;
+                    cursorX = parentView.getViewportLeft() + parentView.getViewportWidth()  / 2.0;
+                    cursorY = parentView.getViewportTop()  + parentView.getViewportHeight() / 2.0;
                     freeX = cursorX;
                     freeY = cursorY;
                     //Log.d(TAG, "cursor lazy-init to (" + cursorX + "," + cursorY + ")");
@@ -243,8 +243,10 @@ public class TouchpadControlElement extends AbstractControlElement {
     // While a first-person mod holds the mouse it turns the view by how far the cursor moves, so the
     // position sent to the game carries on past the screen edge; the drawn cursor stays on screen.
     private void moveCursor(double dx, double dy) {
-        cursorX = clamp(cursorX + dx, 0, parentView.getWidth());
-        cursorY = clamp(cursorY + dy, 0, parentView.getHeight());
+        // Inside the game's picture, which is smaller than the view when it has black bars.
+        double left = parentView.getViewportLeft(), top = parentView.getViewportTop();
+        cursorX = clamp(cursorX + dx, left, left + parentView.getViewportWidth());
+        cursorY = clamp(cursorY + dy, top,  top  + parentView.getViewportHeight());
         if (InputNativeInterface.isMouseCaptured()) {
             freeX += dx;
             freeY += dy;
@@ -255,8 +257,7 @@ public class TouchpadControlElement extends AbstractControlElement {
     }
 
     private void sendCursor() {
-        double rs = parentView.getRenderScale();
-        InputNativeInterface.sendCursorPos(freeX * rs, freeY * rs);
+        InputNativeInterface.sendCursorPos(parentView.toGameX(freeX), parentView.toGameY(freeY));
     }
 
     private static double clamp(double v, double lo, double hi) {

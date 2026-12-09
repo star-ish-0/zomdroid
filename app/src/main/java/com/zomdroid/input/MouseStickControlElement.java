@@ -170,8 +170,10 @@ public class MouseStickControlElement extends AbstractControlElement {
     // While a first-person mod holds the mouse it turns the view by how far the cursor moves, so the
     // position sent to the game carries on past the screen edge; the drawn cursor stays on screen.
     private void moveCursor(double dx, double dy) {
-        cursorX = clamp(cursorX + dx, 0, parentView.getWidth()  - 1);
-        cursorY = clamp(cursorY + dy, 0, parentView.getHeight() - 1);
+        // Inside the game's picture, which is smaller than the view when it has black bars.
+        double left = parentView.getViewportLeft(), top = parentView.getViewportTop();
+        cursorX = clamp(cursorX + dx, left, left + parentView.getViewportWidth()  - 1);
+        cursorY = clamp(cursorY + dy, top,  top  + parentView.getViewportHeight() - 1);
         if (InputNativeInterface.isMouseCaptured()) {
             freeX += dx;
             freeY += dy;
@@ -182,8 +184,7 @@ public class MouseStickControlElement extends AbstractControlElement {
     }
 
     private void sendCursor() {
-        double rs = parentView.getRenderScale();
-        InputNativeInterface.sendCursorPos(freeX * rs, freeY * rs);
+        InputNativeInterface.sendCursorPos(parentView.toGameX(freeX), parentView.toGameY(freeY));
     }
 
     private static double clamp(double v, double lo, double hi) {

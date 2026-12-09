@@ -14,7 +14,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.FrameLayout;
-import android.widget.SeekBar;
+import com.google.android.material.slider.Slider;
 import android.widget.Toast;
 
 import android.graphics.Bitmap;
@@ -118,6 +118,15 @@ public class ControlsEditorActivity extends AppCompatActivity {
         });
 
         binding.inputControlsV.setElementSettingsController(new InputControlsView.ElementSettingsController() {
+            /**
+             * Points a slider at a value inside its range. A Material Slider throws when its value
+             * is outside [valueFrom, valueTo] (the SeekBar it replaced clamped silently), and a saved
+             * control can hold a size or opacity outside the range the editor offers today.
+             */
+            private void setSliderValue(Slider slider, int value) {
+                slider.setValue(Math.max(slider.getValueFrom(), Math.min(slider.getValueTo(), value)));
+            }
+
             // Custom image size slider (buttons, D-pad, radial menu); 100% = the image's default box.
             private void bindIconScale(AbstractControlElement element) {
                 setIconScaleVisible(true);
@@ -131,11 +140,10 @@ public class ControlsEditorActivity extends AppCompatActivity {
                 }
                 int progress = Math.round(current * 100);
                 binding.elementIconScalePercentTv.setText(getResources().getString(R.string.percentage_format, progress));
-                binding.elementIconScaleSb.setOnSeekBarChangeListener(null);
-                binding.elementIconScaleSb.setProgress(progress);
-                binding.elementIconScaleSb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar, int value, boolean fromUser) {
+                binding.elementIconScaleSb.clearOnChangeListeners();
+                setSliderValue(binding.elementIconScaleSb, progress);
+                binding.elementIconScaleSb.addOnChangeListener((slider, sliderValue, fromUser) -> {
+                        int value = Math.round(sliderValue);
                         binding.elementIconScalePercentTv.setText(getResources().getString(R.string.percentage_format, value));
                         float scale = value / 100f;
                         if (element instanceof com.zomdroid.input.ButtonControlElement) {
@@ -145,10 +153,7 @@ public class ControlsEditorActivity extends AppCompatActivity {
                         } else if (element instanceof com.zomdroid.input.RadialMenuControlElement) {
                             ((com.zomdroid.input.RadialMenuControlElement) element).setIconScale(scale);
                         }
-                    }
-                    @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-                    @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-                });
+                    });
             }
 
             private void setIconScaleVisible(boolean visible) {
@@ -163,36 +168,28 @@ public class ControlsEditorActivity extends AppCompatActivity {
                 int scaleProgressValue = Math.round(element.getScale() * 100);
                 binding.elementScalePercentTv.setText(getResources().getString(R.string.percentage_format,
                         scaleProgressValue));
-                binding.elementScaleSb.setOnSeekBarChangeListener(null);
-                binding.elementScaleSb.setMax(Math.round(AbstractControlElement.maxScale(element.getType()) * 100));
-                binding.elementScaleSb.setProgress(scaleProgressValue);
-                binding.elementScaleSb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                binding.elementScaleSb.clearOnChangeListeners();
+                binding.elementScaleSb.setValueTo(Math.round(AbstractControlElement.maxScale(element.getType()) * 100));
+                setSliderValue(binding.elementScaleSb, scaleProgressValue);
+                binding.elementScaleSb.addOnChangeListener((slider, sliderValue, fromUser) -> {
+                        int progress = Math.round(sliderValue);
                         binding.elementScalePercentTv.setText(getResources().getString(R.string.percentage_format, progress));
                         element.setScale((float) progress / 100);
-                    }
-                    @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-                    @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-                });
+                    });
 
                 int opacityProgressValue = Math.round((float) element.getAlpha() / 255 * 100);
                 binding.elementOpacityPercentTv.setText(getResources().getString(R.string.percentage_format,
                         opacityProgressValue));
-                binding.elementOpacitySb.setOnSeekBarChangeListener(null);
-                binding.elementOpacitySb.setProgress(opacityProgressValue);
-                binding.elementOpacitySb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                binding.elementOpacitySb.clearOnChangeListeners();
+                setSliderValue(binding.elementOpacitySb, opacityProgressValue);
+                binding.elementOpacitySb.addOnChangeListener((slider, sliderValue, fromUser) -> {
+                        int progress = Math.round(sliderValue);
                         binding.elementOpacityPercentTv.setText(getResources().getString(R.string.percentage_format, progress));
                         element.setAlpha(Math.round((float) progress / 100 * 255));
-                    }
-                    @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-                    @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-                });
+                    });
 
                 binding.elementOpacityAllBtn.setOnClickListener(v -> {
-                    int alpha = Math.round((float) binding.elementOpacitySb.getProgress() / 100 * 255);
+                    int alpha = Math.round(binding.elementOpacitySb.getValue() / 100 * 255);
                     for (AbstractControlElement e : binding.inputControlsV.getControlElements()) {
                         e.setAlpha(alpha);
                     }
@@ -225,11 +222,10 @@ public class ControlsEditorActivity extends AppCompatActivity {
                     binding.elementSensitivityPercentTv.setText(
                             getResources().getString(R.string.percentage_format, sensProgress));
                     binding.elementSensitivitySb.setVisibility(View.VISIBLE);
-                    binding.elementSensitivitySb.setOnSeekBarChangeListener(null);
-                    binding.elementSensitivitySb.setProgress(sensProgress);
-                    binding.elementSensitivitySb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                        @Override
-                        public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    binding.elementSensitivitySb.clearOnChangeListeners();
+                    setSliderValue(binding.elementSensitivitySb, sensProgress);
+                    binding.elementSensitivitySb.addOnChangeListener((slider, sliderValue, fromUser) -> {
+                            int progress = Math.round(sliderValue);
                             binding.elementSensitivityPercentTv.setText(
                                     getResources().getString(R.string.percentage_format, progress));
                             float s = progress / 100f;
@@ -242,10 +238,7 @@ public class ControlsEditorActivity extends AppCompatActivity {
                             } else if (element instanceof com.zomdroid.input.RadialMenuControlElement) {
                                 ((com.zomdroid.input.RadialMenuControlElement) element).setSensitivity(s);
                             }
-                        }
-                        @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-                        @Override public void onStopTrackingTouch(SeekBar seekBar) {}
-                    });
+                        });
                 } else {
                     binding.elementSensitivityTv.setVisibility(View.GONE);
                     binding.elementSensitivityPercentTv.setVisibility(View.GONE);

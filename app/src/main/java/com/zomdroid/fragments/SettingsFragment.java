@@ -1,5 +1,6 @@
 package com.zomdroid.fragments;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.os.Bundle;
 import java.io.File;
 import android.text.Editable;
@@ -9,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.SeekBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -42,6 +42,8 @@ public class SettingsFragment extends Fragment {
     // Set once the renderer spinner has delivered its initial restore callback, so the NG_GL4ES
     // warning fires only for a deliberate change by the user.
     private boolean rendererSelectionRestored = false;
+    // The resolution chips; pointed at the settings again when a preset rewrites them.
+    private ResolutionSettingsUi resolutionUi;
 
     private void setUpMacosLibraries() {
         com.zomdroid.game.GameInstance instance = instanceName == null ? null
@@ -107,7 +109,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void showHostingLibrariesDialog(View anchor) {
-        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.settings_coop_hosting)
                 .setMessage(R.string.coop_b41_libraries_required)
                 .setPositiveButton(R.string.macos_libs_download, (d, w) -> openLibraries(anchor, true, false))
@@ -223,7 +225,7 @@ public class SettingsFragment extends Fragment {
                         // before any shrinking, so 7 halves next to nothing - while a non-zero
                         // LIBGL_SHRINK keeps NG's memory saver budget off.
                         if (warningIsRelevantFor(true)) {
-                            new AlertDialog.Builder(requireContext())
+                            new MaterialAlertDialogBuilder(requireContext())
                                     .setTitle(R.string.renderer_ng_build42_only_title)
                                     .setMessage(R.string.renderer_ng_build42_only_message)
                                     .setPositiveButton(android.R.string.ok, null)
@@ -233,7 +235,7 @@ public class SettingsFragment extends Fragment {
                             && warningIsRelevantFor(false)) {
                         // The mirror image, and the cause of a real report: GL4ES picked by hand on
                         // 42.20 gives a black screen at startup.
-                        new AlertDialog.Builder(requireContext())
+                        new MaterialAlertDialogBuilder(requireContext())
                                 .setTitle(R.string.renderer_gl4es_build41_title)
                                 .setMessage(R.string.renderer_gl4es_build41_message)
                                 .setPositiveButton(android.R.string.ok, null)
@@ -318,49 +320,49 @@ public class SettingsFragment extends Fragment {
                 }
 
                 if (vulkanDriver == LauncherPreferences.VulkanDriver.FREEDRENO_8XX) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_freedreno_8xx_title))
                             .setMessage(getString(R.string.vulkan_driver_freedreno_8xx_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.FREEDRENO_840) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_freedreno_840_title))
                             .setMessage(getString(R.string.vulkan_driver_freedreno_840_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.TURNIP_740) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_turnip_8gen2_title))
                             .setMessage(getString(R.string.vulkan_driver_turnip_8gen2_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.TURNIP_7XX) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_turnip_bbdd688_title))
                             .setMessage(getString(R.string.vulkan_driver_turnip_bbdd688_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.TURNIP_7XX_NEW) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_turnip_7xx_new_title))
                             .setMessage(getString(R.string.vulkan_driver_turnip_7xx_new_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.TURNIP_710) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_turnip_gmem_title))
                             .setMessage(getString(R.string.vulkan_driver_turnip_gmem_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.Turnip_6XX) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_turnip_a6xx_title))
                             .setMessage(getString(R.string.vulkan_driver_turnip_a6xx_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
                             .show();
                 } else if (vulkanDriver == LauncherPreferences.VulkanDriver.FREEDRENO) {
-                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(getString(R.string.vulkan_driver_freedreno))
                             .setMessage(getString(R.string.vulkan_driver_freedreno_message))
                             .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -372,21 +374,8 @@ public class SettingsFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> parent) {}
         });
 
-        binding.settingsResolutionScaleSb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                binding.settingsResolutionScalePercentTv.setText(getResources().getString(R.string.percentage_format, progress));
-                settings.setRenderScale((float) progress / 100);
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
-        });
-
-        binding.settingsResolutionScaleSb.setProgress((int) (settings.getRenderScale() * 100));
+        // Resolution: shape and size chips, written to the instance as they are picked.
+        resolutionUi = new ResolutionSettingsUi(binding.settingsResolutionSection, settings);
 
         // In-game display: nothing / the plain FPS counter / the performance bar. Its own card, so
         // the three choices and what they mean are read together. Takes effect at the next launch.
@@ -480,7 +469,7 @@ public class SettingsFragment extends Fragment {
             // saves vanish from the game's menus. Players read that as lost saves: say it here,
             // and let Cancel undo the tap. Turning the switch off needs no warning.
             if (checked) {
-                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.coop_profile_warning_title)
                         .setMessage(R.string.coop_profile_warning)
                         .setPositiveButton(android.R.string.ok, (d, w) -> settings.setCoopHostingEnabled(true))
@@ -506,7 +495,7 @@ public class SettingsFragment extends Fragment {
                 return;
             }
             if (settings.isQuickSaveBackup()) return; // restore echo
-            new AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.backup_warning_title)
                     .setMessage(R.string.backup_warning_message)
                     .setPositiveButton(R.string.dialog_button_confirm, (d, w) ->
@@ -562,7 +551,7 @@ public class SettingsFragment extends Fragment {
         });
 
         binding.settingsJargsInfo.setOnClickListener(v -> {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(getString(R.string.jvm_args_dialog_title))
                     .setMessage(getString(R.string.jvm_args_dialog_message))
                     .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -577,7 +566,7 @@ public class SettingsFragment extends Fragment {
                 showHelp(R.string.settings_coop_hosting, R.string.settings_coop_hosting_hint));
 
         binding.settingsEnvVarsInfo.setOnClickListener(v -> {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(getString(R.string.settings_env_vars))
                     .setMessage(getString(R.string.settings_env_vars_dialog_message))
                     .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -590,7 +579,7 @@ public class SettingsFragment extends Fragment {
                     .setText(R.string.settings_texture_shrink_table);
             ((android.widget.TextView) content.findViewById(R.id.texture_shrink_notes))
                     .setText(R.string.settings_texture_shrink_notes);
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(getString(R.string.settings_texture_shrink_title))
                     .setView(content)
                     .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -598,7 +587,7 @@ public class SettingsFragment extends Fragment {
         });
 
         binding.settingsRendererTvInfo.setOnClickListener(v -> {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(getString(R.string.settings_renderer))
                     .setMessage(getString(R.string.settings_render_hint))
                     .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -616,7 +605,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private void showHelp(int titleRes, int messageRes) {
-        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(titleRes))
                 .setMessage(android.text.Html.fromHtml(getString(messageRes), android.text.Html.FROM_HTML_MODE_LEGACY))
                 .setPositiveButton(getString(R.string.dialog_button_ok), null)
@@ -823,7 +812,7 @@ public class SettingsFragment extends Fragment {
         if (preset == SuggestedPreset.BUILD_42_COMPATIBILITY)
             message.append(getString(R.string.preset_confirm_compat_note));
 
-        new AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(R.string.preset_confirm_title, name))
                 .setMessage(message.toString().trim())
                 .setNegativeButton(android.R.string.cancel, null)
@@ -849,7 +838,7 @@ public class SettingsFragment extends Fragment {
         binding.settingsEnvVarsEt.setText(prefs.getEnvVars());
         binding.settingsMemorySaverSwitch.setChecked(prefs.isMemorySaver());
         binding.settingsTextureCompressionSwitch.setChecked(prefs.isTextureCompression());
-        binding.settingsResolutionScaleSb.setProgress(Math.round(prefs.getRenderScale() * 100));
+        if (resolutionUi != null) resolutionUi.refresh();
         syncShrinkSpinner();
         updatePresetStatus();
     }
@@ -938,6 +927,7 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        resolutionUi = null;
         binding = null;
     }
 

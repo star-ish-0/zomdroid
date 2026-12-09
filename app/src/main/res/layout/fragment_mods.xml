@@ -176,16 +176,22 @@
         android:text="@string/mods_sort_hint"
         android:textSize="12sp" />
 
-    <EditText
-        android:id="@+id/et_mods_search"
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:hint="@string/mods_search"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:maxLines="1"
-        android:textSize="14sp" />
+        android:hint="@string/mods_search">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_mods_search"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceBodyMedium"/>
+    </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
         android:id="@+id/tv_mods_empty"

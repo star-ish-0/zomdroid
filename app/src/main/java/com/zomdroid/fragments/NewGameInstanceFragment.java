@@ -1,5 +1,6 @@
 package com.zomdroid.fragments;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -131,11 +132,11 @@ public class NewGameInstanceFragment extends Fragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (!GameInstance.isValidName(s.toString())) {
-                    binding.newGameInstanceNameEt.setError(getString(R.string.game_instance_name_invalid));
+                    binding.newGameInstanceNameTil.setError(getString(R.string.game_instance_name_invalid));
                 } else if (!GameInstance.isUniqueName(s.toString())) {
-                    binding.newGameInstanceNameEt.setError(getString(R.string.game_instance_name_already_exists));
+                    binding.newGameInstanceNameTil.setError(getString(R.string.game_instance_name_already_exists));
                 } else {
-                    binding.newGameInstanceNameEt.setError(null);
+                    binding.newGameInstanceNameTil.setError(null);
                 }
             }
 
@@ -158,7 +159,7 @@ public class NewGameInstanceFragment extends Fragment {
 
         // Help button for game files
         binding.newGameInstanceFilesHelpIb.setOnClickListener(v -> {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.game_instance_files_help_title)
                     .setMessage(R.string.game_instance_files_help_message)
                     .setPositiveButton(R.string.dialog_button_ok, null)
@@ -167,7 +168,7 @@ public class NewGameInstanceFragment extends Fragment {
 
         // Help button for native libs
         binding.newGameInstanceNativeLibsHelpIb.setOnClickListener(v -> {
-            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.native_libs_dialog_title)
                     .setMessage(R.string.native_libs_dialog_message)
                     .setPositiveButton(R.string.dialog_button_ok, null)
@@ -258,7 +259,7 @@ public class NewGameInstanceFragment extends Fragment {
         String[] items = new String[downloads.size() + 1];
         for (int i = 0; i < downloads.size(); i++) items[i] = downloads.get(i).getName();
         items[downloads.size()] = getString(R.string.game_instance_pick_zip);
-        new android.app.AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setTitle(R.string.game_instance_pick_title)
                 .setItems(items, (d, which) -> {
                     if (which < downloads.size()) selectLocalGameFiles(downloads.get(which));

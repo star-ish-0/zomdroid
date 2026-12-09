@@ -11,7 +11,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.color.DynamicColors;
 import com.zomdroid.LauncherPreferences;
+import com.zomdroid.ZomdroidApplication;
 import com.zomdroid.R;
 import com.zomdroid.databinding.FragmentAppSettingsBinding;
 
@@ -56,6 +58,19 @@ public class AppSettingsFragment extends Fragment {
 
             @Override
             public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+        // Material You. Not offered where the system cannot supply the colours (before Android 12).
+        boolean available = DynamicColors.isDynamicColorAvailable();
+        binding.appSettingsDynamicColorSwitch.setVisibility(available ? View.VISIBLE : View.GONE);
+        binding.appSettingsDynamicColorHint.setVisibility(available ? View.VISIBLE : View.GONE);
+        binding.appSettingsDynamicColorSwitch.setChecked(
+                ZomdroidApplication.isDynamicColorEnabled(requireContext()));
+        binding.appSettingsDynamicColorSwitch.setOnCheckedChangeListener((button, checked) -> {
+            if (checked == ZomdroidApplication.isDynamicColorEnabled(requireContext())) return;
+            ZomdroidApplication.setDynamicColorEnabled(requireContext(), checked);
+            // The colours are applied as an activity is created, so build this one again.
+            requireActivity().recreate();
         });
     }
 

@@ -1,6 +1,7 @@
 package com.zomdroid.fragments;
 
-import android.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -358,7 +359,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
     }
 
     private void confirmCancel() {
-        new AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setMessage(R.string.steam_dl_cancel_confirm)
                 .setPositiveButton(R.string.steam_dl_cancel, (d, w) -> SteamDownloadState.get().cancel())
                 .setNegativeButton(android.R.string.cancel, null)
@@ -377,7 +378,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
     // ---- All-files access (writes into the public Downloads/zomdroid folder) ----
     private boolean ensureAllFilesAccess() {
         if (Environment.isExternalStorageManager()) return true;
-        new AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setTitle(R.string.steam_dl_storage_title)
                 .setMessage(R.string.steam_dl_storage_message)
                 .setPositiveButton(R.string.steam_dl_grant, (d, w) -> requestAllFilesAccess())
@@ -423,7 +424,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
         // ZIP a 5 GB folder by hand to get it through the file picker.
         File dir = SteamDownloadState.get().getDownloadedGameDir();
         if (dir != null && dir.isDirectory() && isAdded() && isGameDownloadScreen()) {
-            new AlertDialog.Builder(requireActivity())
+            new MaterialAlertDialogBuilder(requireActivity())
                     .setTitle(R.string.steam_dl_game_ready_title)
                     .setMessage(getString(R.string.steam_dl_game_ready_message, dir.getName()))
                     .setPositiveButton(R.string.steam_dl_create_instance, (d, w) -> openNewInstance(dir))
@@ -463,7 +464,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
         }
         String[] names = new String[games.size()];
         for (int i = 0; i < names.length; i++) names[i] = games.get(i).getName();
-        new AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setTitle(R.string.steam_dl_pick_download)
                 .setItems(names, (d, which) -> openNewInstance(games.get(which)))
                 .setNegativeButton(android.R.string.cancel, null)
@@ -487,7 +488,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
                 ? getString(R.string.steam_dl_guard_email, email)
                 : getString(R.string.steam_dl_guard_hint));
         etCode.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        new AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setTitle(prevWrong ? R.string.steam_dl_guard_retry : R.string.steam_dl_guard_title)
                 .setView(etCode)
                 .setCancelable(false)

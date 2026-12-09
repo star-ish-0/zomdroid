@@ -10,16 +10,14 @@
         android:orientation="vertical">
 
         <!-- Banner -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="140dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            app:cardElevation="4dp">
 
             <ImageView
                 android:id="@+id/mod_fixes_banner_iv"
@@ -28,7 +26,7 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/banner_default"/>
 
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -42,10 +40,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="12dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -118,18 +113,24 @@
                         android:gravity="center_vertical"
                         android:layout_marginBottom="12dp">
 
-                        <EditText
-                            android:id="@+id/mod_fixes_zip_path_et"
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="13sp"
-                            android:hint="@string/game_instance_no_file_selected"
-                            android:enabled="false"
-                            android:focusable="false"
-                            android:clickable="false"
-                            android:cursorVisible="false"
-                            android:inputType="none"/>
+                            android:hint="@string/game_instance_no_file_selected">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/mod_fixes_zip_path_et"
+                                android:enabled="false"
+                                android:focusable="false"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:inputType="none"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
                             style="@style/AppTheme.ImageButton"

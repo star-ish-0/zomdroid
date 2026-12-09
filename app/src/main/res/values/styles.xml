@@ -7,13 +7,32 @@
     <style name="AppTheme.ImageButton">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
-        <item name="android:background">@null</item>
+        <!-- A round ripple, so an icon button reads as pressable (it had no feedback at all). -->
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:tint">?attr/colorOnSurface</item>
     </style>
-    <style name="AppTheme.Button" parent="Widget.Material3.Button">
+    <style name="AppTheme.Button" parent="Widget.Material3Expressive.Button">
         <item name="android:minWidth">0dp</item>
-        <item name="android:paddingStart">24dp</item>
-        <item name="android:paddingEnd">24dp</item>
+    </style>
+
+    <!-- Every card: tonal, borderless, with the large Expressive corner. Set once here instead of
+         on each of the ~100 cards; a card only states what makes it different. -->
+    <style name="AppTheme.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- The dropdown field (all the Spinners): an outlined, rounded box with the arrow inside it
+         and a rounded menu, the shape of the Material exposed dropdown, without turning each
+         Spinner into a text field. -->
+    <style name="AppTheme.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/spinner_background</item>
+        <item name="android:popupBackground">@drawable/spinner_popup_background</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
     </style>
     <!-- Caption under each icon in the drawer's bottom row. Single line and ellipsized: five
          columns share the drawer width, and a wrapped label would shove the row's height around. -->
@@ -26,19 +45,13 @@
         <item name="android:singleLine">true</item>
         <item name="android:ellipsize">end</item>
     </style>
-    <style name="AppTheme.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/bottom_nav_indicator</item>
-    </style>
-
-    <!-- A dialog whose buttons are real orange buttons, not text links (mod copying). -->
-    <style name="ThemeOverlay.Zomdroid.ButtonDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+    <!-- A dialog whose buttons are real filled buttons, not text links (mod copying). -->
+    <style name="ThemeOverlay.Zomdroid.ButtonDialog" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">
         <item name="buttonBarPositiveButtonStyle">@style/AppTheme.DialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/AppTheme.DialogButton</item>
         <item name="buttonBarNeutralButtonStyle">@style/AppTheme.DialogButton</item>
     </style>
-    <style name="AppTheme.DialogButton" parent="Widget.Material3.Button">
-        <item name="backgroundTint">@color/pz_orange</item>
-        <item name="android:textColor">?attr/colorOnPrimary</item>
+    <style name="AppTheme.DialogButton" parent="Widget.Material3Expressive.Button">
         <item name="android:minWidth">0dp</item>
         <item name="android:layout_marginStart">6dp</item>
     </style>
@@ -48,7 +61,7 @@
         <item name="android:layout_marginStart">16dp</item>
         <item name="android:layout_marginEnd">16dp</item>
         <item name="android:layout_marginBottom">12dp</item>
-        <item name="cardCornerRadius">12dp</item>
+        <item name="cardCornerRadius">20dp</item>
         <item name="strokeWidth">0dp</item>
         <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
     </style>
@@ -87,7 +100,7 @@
     </style>
 
     <style name="AppTheme.NavigationView" parent="Widget.Material3.NavigationView">
-        <item name="dividerColor">@color/pz_orange</item>
+        <item name="dividerColor">?attr/colorOutlineVariant</item>
         <!-- Half the Material 3 side spacing (inset 12dp to 6dp, padding 28dp to 14dp): the longest
              drawer labels, like "Import/Export Custom Driver", were cut off at the old spacing. -->
         <item name="itemShapeInsetStart">6dp</item>

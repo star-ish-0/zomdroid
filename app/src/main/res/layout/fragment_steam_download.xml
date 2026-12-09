@@ -17,10 +17,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggle_dl_type"
@@ -55,10 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -94,23 +88,35 @@
                     android:textStyle="bold"
                     android:textColor="?attr/colorError"/>
 
-                <EditText
-                    android:id="@+id/et_dl_user"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/steam_dl_username"
-                    android:inputType="text"
-                    android:autofillHints="username"
-                    android:textSize="14sp"/>
+                    android:hint="@string/steam_dl_username">
 
-                <EditText
-                    android:id="@+id/et_dl_pass"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_dl_user"
+                        android:inputType="text"
+                        android:autofillHints="username"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/steam_dl_password"
-                    android:inputType="textPassword"
-                    android:autofillHints="password"
-                    android:textSize="14sp"/>
+                    android:hint="@string/steam_dl_password">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_dl_pass"
+                        android:inputType="textPassword"
+                        android:autofillHints="password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -121,10 +127,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -175,14 +178,20 @@
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:autoLink="web"/>
 
-                <EditText
-                    android:id="@+id/et_dl_manifest"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:hint="@string/steam_dl_manifest_hint"
-                    android:inputType="textNoSuggestions"
-                    android:textSize="14sp"/>
+                    android:hint="@string/steam_dl_manifest_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_dl_manifest"
+                        android:inputType="textNoSuggestions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <Button
                     android:id="@+id/btn_dl_start"
@@ -214,10 +223,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="12dp"
-            android:visibility="gone"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -233,14 +239,20 @@
                     android:textSize="12sp"
                     android:textColor="?attr/colorOnSurfaceVariant"/>
 
-                <EditText
-                    android:id="@+id/et_mods_ids"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:hint="@string/steam_dl_mods_hint"
-                    android:inputType="text"
-                    android:textSize="14sp"/>
+                    android:hint="@string/steam_dl_mods_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_mods_ids"
+                        android:inputType="text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <Button
                     android:id="@+id/btn_mods_start"
@@ -258,10 +270,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"

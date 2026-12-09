@@ -18,10 +18,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -88,10 +85,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -154,37 +148,175 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="4dp"/>
 
-                <TextView
-                    android:id="@+id/settings_resolution_scale_tv"
-                    android:textStyle="bold"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textAppearance="?attr/textAppearanceBodySmall"
-                    android:text="@string/settings_resolution_scale"/>
-
+                <!-- Resolution: pick the picture's shape, then one of its sizes. Driven by
+                     ResolutionSettingsUi; replaces the old percentage slider. -->
                 <LinearLayout
+                    android:id="@+id/settings_resolution_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <SeekBar
-                        android:id="@+id/settings_resolution_scale_sb"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@null"
-                        android:min="25"
-                        android:max="100"/>
+                    android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/settings_resolution_scale_percent_tv"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        tools:text="100%"/>
+                        android:layout_marginTop="4dp"
+                        android:textStyle="bold"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:text="@string/settings_resolution"/>
 
+                    <TextView
+                        android:id="@+id/settings_resolution_summary_tv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="Renders at 1280×720 (16:9)"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:text="@string/settings_resolution_aspect"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/settings_resolution_aspect_cg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_native_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/settings_aspect_native"/>
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_16_9_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/aspect_16_9"/>
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_21_9_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/aspect_21_9"/>
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_4_3_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/aspect_4_3"/>
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_16_10_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/aspect_16_10"/>
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_aspect_custom_chip"
+                            style="@style/Widget.Material3.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/settings_aspect_custom"/>
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <TextView
+                        android:id="@+id/settings_resolution_size_label_tv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:text="@string/settings_resolution_size"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/settings_resolution_sizes_cg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleSelection="true"/>
+
+                    <LinearLayout
+                        android:id="@+id/settings_resolution_custom_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/settings_resolution_width_til"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/settings_resolution_width">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/settings_resolution_width_et"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:maxLength="4"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:text="×"
+                            tools:ignore="HardcodedText"/>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/settings_resolution_height_til"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/settings_resolution_height">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/settings_resolution_height_et"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:maxLength="4"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/settings_resolution_stretch_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textStyle="bold"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:text="@string/settings_resolution_stretch"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:text="@string/settings_resolution_stretch_hint"/>
                 </LinearLayout>
 
 
@@ -196,10 +328,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -260,10 +389,7 @@
             android:id="@+id/settings_texture_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -319,7 +445,7 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent"/>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/settings_texture_compression_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -464,10 +590,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -484,7 +607,7 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="13sp"/>
 
-                <androidx.appcompat.widget.SwitchCompat
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/settings_backup_switch"
                     android:textStyle="bold"
                     android:layout_width="match_parent"
@@ -499,10 +622,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -554,7 +674,7 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent"/>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/settings_coop_hosting_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -577,8 +697,7 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/settings_macos_card"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp" app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp" app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:padding="12dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -678,22 +797,22 @@
                         android:layout_marginTop="2dp"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:text="@string/macos_libs_modules_hint" />
-                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/settings_macos_lighting_switch"
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/settings_macos_lighting_switch"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:text="@string/macos_module_lighting" />
-                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/settings_macos_pathfind_switch"
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/settings_macos_pathfind_switch"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:text="@string/macos_module_pathfind" />
-                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/settings_macos_popman_switch"
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/settings_macos_popman_switch"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:text="@string/macos_module_popman" />
                     <!-- Not a macOS library: the game's own Android ARM64 build, in this list
                          because the card is "additional libraries", not "macOS libraries". -->
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/settings_native_fmod_switch"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceBodySmall"
@@ -711,10 +830,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -788,16 +904,22 @@
 
                     </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/settings_jargs_et"
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:hint=" -Xms2G -Xmx3G -Xmn1G"
-                        android:textSize="11sp"
-                        android:inputType="textMultiLine|textNoSuggestions"
-                        android:lines="2"
-                        android:maxLines="3"/>
+                        android:hint=" -Xms2G -Xmx3G -Xmn1G">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/settings_jargs_et"
+                            android:inputType="textMultiLine|textNoSuggestions"
+                            android:lines="2"
+                            android:maxLines="3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -905,17 +1027,23 @@
 
                     </LinearLayout>
 
-                    <EditText
-                        android:id="@+id/settings_env_vars_et"
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
-                        android:hint="@string/settings_env_vars_hint"
-                        android:textSize="11sp"
-                        android:inputType="textMultiLine|textNoSuggestions"
-                        android:lines="2"
-                        android:maxLines="5"
-                        android:gravity="top"/>
+                        android:hint="@string/settings_env_vars_hint">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/settings_env_vars_et"
+                            android:inputType="textMultiLine|textNoSuggestions"
+                            android:lines="2"
+                            android:maxLines="5"
+                            android:gravity="top"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                    </com.google.android.material.textfield.TextInputLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -942,7 +1070,7 @@
                         android:layout_marginBottom="12dp"
                         android:background="?attr/colorOutlineVariant"/>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/settings_debug_switch"
                     android:textStyle="bold"
                         android:layout_width="match_parent"
@@ -951,7 +1079,7 @@
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:text="@string/settings_debug_mode"/>
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/settings_memory_saver_switch"
                     android:textStyle="bold"
                         android:layout_width="match_parent"
@@ -978,10 +1106,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:strokeWidth="0dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -1006,7 +1131,7 @@
                     android:textSize="12sp"
                     android:textColor="?android:attr/textColorSecondary"/>
 
-                <androidx.appcompat.widget.SwitchCompat
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/touch_controls_switch"
                     android:textStyle="bold"
                     android:layout_width="match_parent"
@@ -1014,7 +1139,7 @@
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:text="@string/touch_controls_switch_label"/>
 
-                <androidx.appcompat.widget.SwitchCompat
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/vibrate_on_touch_switch"
                     android:textStyle="bold"
                     android:layout_width="match_parent"
@@ -1023,7 +1148,7 @@
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:text="@string/vibrate_on_touch_switch_label"/>
 
-                <androidx.appcompat.widget.SwitchCompat
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/reverse_landscape_switch"
                     android:textStyle="bold"
                     android:layout_width="match_parent"

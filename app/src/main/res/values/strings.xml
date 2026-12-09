@@ -83,7 +83,6 @@
 
     <string name="settings_renderer">Renderer</string>
     <string name="settings_vulkan_driver">Vulkan driver</string>
-    <string name="settings_resolution_scale">Resolution scale</string>
     <string name="settings_hud">In-game display</string>
     <string name="settings_hud_off">Off</string>
     <string name="settings_hud_fps">Only FPS</string>
@@ -542,7 +541,6 @@
     <string name="preset_change_renderer">Renderer: %1$s → %2$s</string>
     <string name="preset_change_shrink">Texture shrinking: %1$s → %2$s</string>
     <string name="preset_change_jvm_args">Java arguments: set to the recommended set</string>
-    <string name="preset_change_render_scale">Resolution scale: %1$s → %2$s</string>
     <string name="preset_change_vulkan_driver">Vulkan driver: %1$s → %2$s</string>
     <string name="preset_change_memory_saver_on">Memory saver: on</string>
     <string name="preset_change_memory_saver_off">Memory saver: off</string>
@@ -948,4 +946,26 @@
     <string name="mods_update_link_hint">Workshop link or ID</string>
     <string name="mods_update_link_bad">No Workshop ID in that.</string>
     <string name="mods_workshop_id">Workshop: %1$s</string>
+    <string name="settings_resolution">Resolution</string>
+    <string name="settings_resolution_aspect">Aspect ratio</string>
+    <string name="settings_resolution_size">Size</string>
+    <string name="settings_aspect_native">Screen</string>
+    <string name="settings_aspect_custom">Custom</string>
+    <string name="settings_resolution_width">Width</string>
+    <string name="settings_resolution_height">Height</string>
+    <string name="settings_resolution_custom_range">Enter a number from %1$d to %2$d</string>
+    <string name="settings_resolution_full">%1$s (full)</string>
+    <string name="settings_resolution_stretch">Stretch to fill the screen</string>
+    <string name="settings_resolution_stretch_hint">Off: the picture keeps its proportions and the rest of the screen stays black. On: it is stretched to fill the screen, which distorts it when the two shapes differ.</string>
+    <string name="settings_resolution_summary">Renders at %1$s.</string>
+    <string name="settings_resolution_summary_bars">Renders at %1$s, shown at %2$s with black bars around it.</string>
+    <string name="settings_resolution_summary_legacy">Uses the old percentage scale (%1$d%%), which renders at %2$s. Pick a resolution below to replace it.</string>
+    <string name="settings_resolution_oversize">Higher than the screen itself: sharper, but slower.</string>
+    <string name="preset_change_render_scale">Resolution: %1$s → %2$s</string>
+    <string name="aspect_16_9" translatable="false">16:9</string>
+    <string name="aspect_21_9" translatable="false">21:9</string>
+    <string name="aspect_4_3" translatable="false">4:3</string>
+    <string name="aspect_16_10" translatable="false">16:10</string>
+    <string name="app_settings_dynamic_color">Dynamic colors (Material You)</string>
+    <string name="app_settings_dynamic_color_hint">Takes the colors from your wallpaper on Android 12 and newer. Off, the app uses its own Project Zomboid orange palette.</string>
 </resources>

@@ -11,16 +11,14 @@
         android:orientation="vertical">
 
         <!-- Banner -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="140dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+            app:cardElevation="4dp">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -41,7 +39,7 @@
 
             </FrameLayout>
 
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Контент с padding -->
         <LinearLayout
@@ -56,10 +54,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="12dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -76,16 +71,23 @@
                         android:textColor="?attr/colorPrimary"
                         android:textSize="13sp"/>
 
-                    <EditText
-                        android:id="@+id/new_game_instance_name_et"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/new_game_instance_name_til"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:imeOptions="actionDone"
-                        android:inputType="text|textNoSuggestions"
-                        android:maxLength="40"
-                        android:maxLines="1"
-                        android:text="Project Zomboid"/>
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/new_game_instance_name_et"
+                            android:imeOptions="actionDone"
+                            android:inputType="text|textNoSuggestions"
+                            android:maxLength="40"
+                            android:maxLines="1"
+                            android:text="Project Zomboid"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                    </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -95,10 +97,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:visibility="gone"
-                app:cardCornerRadius="12dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -127,10 +126,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="12dp"
-                app:strokeWidth="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -181,14 +177,20 @@
                         android:gravity="center_vertical"
                         android:layout_marginBottom="12dp">
 
-                        <EditText
-                            android:id="@+id/new_game_instance_files_path_et"
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="13sp"
-                            android:hint="@string/game_instance_browse_files_hint"
-                            android:enabled="false"/>
+                            android:hint="@string/game_instance_browse_files_hint">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/new_game_instance_files_path_et"
+                                android:enabled="false"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
                             style="@style/AppTheme.ImageButton"
@@ -232,16 +234,22 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <EditText
-                            android:id="@+id/new_game_instance_native_libs_path_et"
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textSize="13sp"
-                            android:hint="@string/game_instance_no_file_selected"
-                            android:enabled="false"
-                            android:focusable="false"
-                            android:inputType="none"/>
+                            android:hint="@string/game_instance_no_file_selected">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/new_game_instance_native_libs_path_et"
+                                android:enabled="false"
+                                android:focusable="false"
+                                android:inputType="none"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"/>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <ImageButton
                             style="@style/AppTheme.ImageButton"

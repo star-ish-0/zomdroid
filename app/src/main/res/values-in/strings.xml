@@ -73,7 +73,6 @@
 
     <string name="settings_renderer">Renderer</string>
     <string name="settings_vulkan_driver">Driver Vulkan</string>
-    <string name="settings_resolution_scale">Skala resolusi</string>
     <string name="settings_hud">Tampilan dalam game</string>
     <string name="settings_hud_off">Mati</string>
     <string name="settings_hud_fps">Hanya FPS</string>
@@ -666,7 +665,6 @@
     <string name="preset_change_renderer">Renderer: %1$s → %2$s</string>
     <string name="preset_change_shrink">Pengecilan tekstur: %1$s → %2$s</string>
     <string name="preset_change_jvm_args">Argumen Java: diatur ke set yang disarankan</string>
-    <string name="preset_change_render_scale">Skala resolusi: %1$s → %2$s</string>
     <string name="preset_change_vulkan_driver">Driver Vulkan: %1$s → %2$s</string>
     <string name="preset_change_memory_saver_on">Penghemat memori: aktif</string>
     <string name="preset_change_memory_saver_off">Penghemat memori: nonaktif</string>
@@ -927,4 +925,22 @@
     <string name="mods_update_link_hint">Tautan atau ID Workshop</string>
     <string name="mods_update_link_bad">Tidak ada ID Workshop di situ.</string>
     <string name="mods_workshop_id">Workshop: %1$s</string>
+    <string name="settings_resolution">Resolusi</string>
+    <string name="settings_resolution_aspect">Rasio aspek</string>
+    <string name="settings_resolution_size">Ukuran</string>
+    <string name="settings_aspect_native">Layar</string>
+    <string name="settings_aspect_custom">Kustom</string>
+    <string name="settings_resolution_width">Lebar</string>
+    <string name="settings_resolution_height">Tinggi</string>
+    <string name="settings_resolution_custom_range">Masukkan angka dari %1$d hingga %2$d</string>
+    <string name="settings_resolution_full">%1$s (penuh)</string>
+    <string name="settings_resolution_stretch">Rentangkan untuk memenuhi layar</string>
+    <string name="settings_resolution_stretch_hint">Mati: gambar mempertahankan proporsinya dan sisa layar tetap hitam. Hidup: gambar direntangkan memenuhi layar, sehingga terdistorsi bila bentuk keduanya berbeda.</string>
+    <string name="settings_resolution_summary">Dirender pada %1$s.</string>
+    <string name="settings_resolution_summary_bars">Dirender pada %1$s, ditampilkan pada %2$s dengan bilah hitam di sekelilingnya.</string>
+    <string name="settings_resolution_summary_legacy">Memakai skala persentase lama (%1$d%%), yang dirender pada %2$s. Pilih resolusi di bawah untuk menggantinya.</string>
+    <string name="settings_resolution_oversize">Lebih tinggi dari layar itu sendiri: lebih tajam, tetapi lebih lambat.</string>
+    <string name="preset_change_render_scale">Resolusi: %1$s → %2$s</string>
+    <string name="app_settings_dynamic_color">Warna dinamis (Material You)</string>
+    <string name="app_settings_dynamic_color_hint">Mengambil warna dari wallpaper Anda di Android 12 ke atas. Jika mati, aplikasi memakai palet oranye Project Zomboid miliknya sendiri.</string>
 </resources>

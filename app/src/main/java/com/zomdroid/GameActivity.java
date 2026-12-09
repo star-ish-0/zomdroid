@@ -1,5 +1,6 @@
 package com.zomdroid;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.annotation.SuppressLint;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -31,6 +32,7 @@ import com.zomdroid.input.InputNativeInterface;
 import com.zomdroid.databinding.ActivityGameBinding;
 import com.zomdroid.game.GameInstance;
 import com.zomdroid.game.GameInstanceManager;
+import com.zomdroid.game.RenderGeometry;
 import com.zomdroid.input.InputControlsView;
 import com.zomdroid.input.KeyboardManager;
 
@@ -90,8 +92,9 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
     private boolean pinching = false;
 
     private boolean systemKeyboardVisible = false;
-    // Helps to calculate mouse cursor position
-    private float renderScale = 1f;
+    // Where the game surface sits on the screen and how touch coordinates map to its buffer:
+    // worked out from the screen size and the instance's resolution (applyRenderGeometry).
+    private RenderGeometry geometry = RenderGeometry.compute(1, 1, null, 1f);
 
     // Launch settings of the instance being played. Resolved from the intent extra in onCreate();
     // with a null name it reads the global values, which is the same thing it did before.
@@ -177,8 +180,14 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         binding.gameSv.setFocusableInTouchMode(true);
         binding.gameSv.requestFocus();
 
-        // Initializing the cursor calsulation pos helper
-        renderScale = instanceSettings.getRenderScale();
+        // The surface's size and place come from the screen's size and the instance's resolution,
+        // so they are worked out once the screen has a size and again whenever it changes.
+        binding.getRoot().addOnLayoutChangeListener((v, left, top, right, bottom,
+                                                      oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                binding.getRoot().post(this::applyRenderGeometry);
+            }
+        });
 
         setUpHud(instanceSettings.getHudMode());
 
@@ -209,7 +218,6 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         // Display on/off buttons overlay
         applyInputOverlay();
         binding.inputControlsV.setKeyboardToggleListener(() -> toggleSystemKeyboard());
-        binding.inputControlsV.setRenderScale(renderScale);
 
         getWindow().setDecorFitsSystemWindows(false);
         final WindowInsetsController controller = getWindow().getInsetsController();
@@ -282,11 +290,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
             @Override
             public void surfaceCreated(@NonNull SurfaceHolder holder) {
                 Log.d(LOG_TAG, "Game surface created.");
-                renderScale = instanceSettings.getRenderScale();
-                int width = (int) (binding.gameSv.getWidth() * renderScale);
-                int height = (int) (binding.gameSv.getHeight() * renderScale);
-                binding.gameSv.getHolder().setFixedSize(width, height);
-                binding.inputControlsV.setRenderScale(renderScale);
+                applyRenderGeometry();
             }
 
             @Override
@@ -375,7 +379,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         public boolean onTouch(View v, MotionEvent e) {
             if (binding.inputControlsV != null
                     && binding.inputControlsV.getVisibility() == View.VISIBLE
-                    && binding.inputControlsV.onTouchEvent(e)) {
+                    && controlsConsume(e)) {
                 //Log.v("ZomdroidTouch", "inputControlsV consumed event");
                 return true;
             }
@@ -413,7 +417,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
               case MotionEvent.ACTION_POINTER_DOWN: {
                 activePointerId = e.getPointerId(idx);
                 float x = e.getX(idx), y = e.getY(idx);
-                InputNativeInterface.sendCursorPos(x * renderScale, y * renderScale);
+                InputNativeInterface.sendCursorPos(x * geometry.scaleX, y * geometry.scaleY);
 
                 leftPressedFinger = true;
                 leftMouseDown = true;
@@ -429,7 +433,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
                 if (p < 0) { activePointerId = -1; return false; }
                 float x = e.getX(p), y = e.getY(p);
                 //dbg("ACTION_MOVE");
-                InputNativeInterface.sendCursorPos(x * renderScale, y * renderScale);
+                InputNativeInterface.sendCursorPos(x * geometry.scaleX, y * geometry.scaleY);
                 if (isMouseEvent(e, p)) {
                     syncMouseReleaseFromMask(e.getButtonState());
                 }
@@ -445,7 +449,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
                   leftPressedFinger = false;
                 }
                 leftMouseDown = false;
-                InputNativeInterface.sendCursorPos(x * renderScale, y * renderScale);
+                InputNativeInterface.sendCursorPos(x * geometry.scaleX, y * geometry.scaleY);
                 if (isMouseEvent(e, idx)) {
                     syncMouseReleaseFromMask(e.getButtonState());
                 }
@@ -538,7 +542,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
         }
         safeStartWatcher = new com.zomdroid.game.SafeStart.Watcher(gameInstance, () -> {
             if (isFinishing() || isDestroyed()) return;
-            new androidx.appcompat.app.AlertDialog.Builder(this)
+            new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.safe_start_passed_title)
                     .setMessage(R.string.safe_start_passed_message)
                     .setPositiveButton(android.R.string.ok, null)
@@ -635,6 +639,55 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
     }
 
 
+    /**
+     * Works out the game surface's size and place from the screen and the instance's resolution
+     * (see {@link RenderGeometry}) and applies it: the surface view is resized and centred, so a
+     * picture whose shape is not the screen's gets black bars; the buffer is given its fixed size;
+     * and the on-screen controls learn the mapping. Safe to call as often as needed.
+     */
+    private void applyRenderGeometry() {
+        if (binding == null || instanceSettings == null) return;
+        int screenW = binding.getRoot().getWidth(), screenH = binding.getRoot().getHeight();
+        if (screenW <= 0 || screenH <= 0) return;
+
+        geometry = RenderGeometry.compute(screenW, screenH,
+                instanceSettings.getResolution(), instanceSettings.getRenderScale());
+
+        android.widget.FrameLayout.LayoutParams lp =
+                (android.widget.FrameLayout.LayoutParams) binding.gameSv.getLayoutParams();
+        boolean bars = geometry.hasBars(screenW, screenH);
+        int wantW = bars ? geometry.viewWidth : android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+        int wantH = bars ? geometry.viewHeight : android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+        if (lp.width != wantW || lp.height != wantH || lp.gravity != android.view.Gravity.CENTER) {
+            lp.width = wantW;
+            lp.height = wantH;
+            lp.gravity = android.view.Gravity.CENTER;
+            binding.gameSv.setLayoutParams(lp);
+        }
+        binding.gameSv.getHolder().setFixedSize(geometry.bufWidth, geometry.bufHeight);
+        binding.inputControlsV.setGameViewport(geometry.viewLeft, geometry.viewTop,
+                geometry.viewWidth, geometry.viewHeight, geometry.scaleX, geometry.scaleY);
+        Log.d(LOG_TAG, "Render geometry: " + geometry);
+    }
+
+    /**
+     * Hands a touch that reached the game surface to the on-screen controls. The surface may sit
+     * inside the screen (black bars) while the controls cover all of it, so the event, which is in
+     * the surface's own coordinates, is moved by the surface's offset first.
+     */
+    private boolean controlsConsume(MotionEvent e) {
+        if (geometry.viewLeft == 0 && geometry.viewTop == 0) {
+            return binding.inputControlsV.onTouchEvent(e);
+        }
+        MotionEvent shifted = MotionEvent.obtain(e);
+        try {
+            shifted.offsetLocation(geometry.viewLeft, geometry.viewTop);
+            return binding.inputControlsV.onTouchEvent(shifted);
+        } finally {
+            shifted.recycle();
+        }
+    }
+
     // Handle gamepad/keyboard motion events
     @Override
     public boolean onGenericMotionEvent(MotionEvent event) {
@@ -655,7 +708,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
       if (action == MotionEvent.ACTION_HOVER_MOVE) {
         float x = event.getX();
         float y = event.getY();
-        InputNativeInterface.sendCursorPos(x * renderScale, y * renderScale);
+        InputNativeInterface.sendCursorPos(geometry.bufferX(x), geometry.bufferY(y));
         syncMouseReleaseFromMask(event.getButtonState());
 
         if (leftMouseDown || rightMouseDown) {
@@ -679,7 +732,7 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
 
       if (action == MotionEvent.ACTION_BUTTON_PRESS || action == MotionEvent.ACTION_BUTTON_RELEASE) {
           boolean pressed = (action == MotionEvent.ACTION_BUTTON_PRESS);
-          InputNativeInterface.sendCursorPos(event.getX() * renderScale, event.getY() * renderScale);
+          InputNativeInterface.sendCursorPos(geometry.bufferX(event.getX()), geometry.bufferY(event.getY()));
 
         if (btn == MotionEvent.BUTTON_PRIMARY) {
           //dbg(pressed ? "LMB PRESS" : "LMB RELEASE");

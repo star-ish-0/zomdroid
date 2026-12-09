@@ -75,13 +75,14 @@
                     app:layout_constraintTop_toTopOf="@+id/element_scale_tv"
                     app:layout_constraintEnd_toStartOf="@+id/element_opacity_all_btn" />
 
-                <SeekBar
+                <com.google.android.material.slider.Slider
                     android:id="@+id/element_scale_sb"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:min="50"
-                    android:max="200"
+                    android:valueFrom="50"
+                    android:valueTo="200"
+                    android:stepSize="1"
+                    app:labelBehavior="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/element_scale_tv"
                     app:layout_constraintEnd_toStartOf="@+id/element_opacity_all_btn" />
@@ -122,13 +123,14 @@
                     app:layout_constraintTop_toTopOf="@+id/element_opacity_sb"
                     app:layout_constraintBottom_toBottomOf="@+id/element_opacity_sb"/>
 
-                <SeekBar
+                <com.google.android.material.slider.Slider
                     android:id="@+id/element_opacity_sb"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:min="1"
-                    android:max="100"
+                    android:valueFrom="1"
+                    android:valueTo="100"
+                    android:stepSize="1"
+                    app:labelBehavior="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/element_transparency_tv"
                     app:layout_constraintEnd_toStartOf="@+id/element_opacity_all_btn"/>
@@ -158,13 +160,14 @@
                     app:layout_constraintTop_toTopOf="@+id/element_sensitivity_tv"
                     app:layout_constraintEnd_toEndOf="parent"/>
 
-                <SeekBar
+                <com.google.android.material.slider.Slider
                     android:id="@+id/element_sensitivity_sb"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:min="25"
-                    android:max="800"
+                    android:valueFrom="25"
+                    android:valueTo="800"
+                    android:stepSize="1"
+                    app:labelBehavior="gone"
                     android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/element_sensitivity_tv"
@@ -383,13 +386,14 @@
                     app:layout_constraintTop_toTopOf="@+id/element_icon_scale_tv"
                     app:layout_constraintEnd_toEndOf="parent" />
 
-                <SeekBar
+                <com.google.android.material.slider.Slider
                     android:id="@+id/element_icon_scale_sb"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:min="50"
-                    android:max="150"
+                    android:valueFrom="50"
+                    android:valueTo="150"
+                    android:stepSize="1"
+                    app:labelBehavior="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/element_icon_scale_tv"
                     app:layout_constraintEnd_toEndOf="parent" />

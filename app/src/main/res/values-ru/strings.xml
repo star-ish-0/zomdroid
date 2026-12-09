@@ -74,7 +74,6 @@
 
     <string name="settings_renderer">Рендерер</string>
     <string name="settings_vulkan_driver">Драйвер Vulkan</string>
-    <string name="settings_resolution_scale">Масштаб разрешения</string>
     <string name="settings_hud">Показ в игре</string>
     <string name="settings_hud_off">Выкл</string>
     <string name="settings_hud_fps">Только FPS</string>
@@ -668,7 +667,6 @@
     <string name="preset_change_renderer">Рендерер: %1$s → %2$s</string>
     <string name="preset_change_shrink">Ужатие текстур: %1$s → %2$s</string>
     <string name="preset_change_jvm_args">Аргументы Java: установлены рекомендуемые</string>
-    <string name="preset_change_render_scale">Масштаб разрешения: %1$s → %2$s</string>
     <string name="preset_change_vulkan_driver">Драйвер Vulkan: %1$s → %2$s</string>
     <string name="preset_change_memory_saver_on">Экономия памяти: включена</string>
     <string name="preset_change_memory_saver_off">Экономия памяти: выключена</string>
@@ -926,4 +924,22 @@
     <string name="mods_update_link_hint">Ссылка или ID в Workshop</string>
     <string name="mods_update_link_bad">Не нашла здесь ID Workshop.</string>
     <string name="mods_workshop_id">Workshop: %1$s</string>
+    <string name="settings_resolution">Разрешение</string>
+    <string name="settings_resolution_aspect">Соотношение сторон</string>
+    <string name="settings_resolution_size">Размер</string>
+    <string name="settings_aspect_native">Экран</string>
+    <string name="settings_aspect_custom">Своё</string>
+    <string name="settings_resolution_width">Ширина</string>
+    <string name="settings_resolution_height">Высота</string>
+    <string name="settings_resolution_custom_range">Введите число от %1$d до %2$d</string>
+    <string name="settings_resolution_full">%1$s (полное)</string>
+    <string name="settings_resolution_stretch">Растянуть на весь экран</string>
+    <string name="settings_resolution_stretch_hint">Выкл.: изображение сохраняет пропорции, остальная часть экрана остаётся чёрной. Вкл.: изображение растягивается на весь экран, что искажает его, если формы не совпадают.</string>
+    <string name="settings_resolution_summary">Рендер в %1$s.</string>
+    <string name="settings_resolution_summary_bars">Рендер в %1$s, показ в %2$s с чёрными полосами по краям.</string>
+    <string name="settings_resolution_summary_legacy">Используется старый процентный масштаб (%1$d%%), рендер в %2$s. Выберите разрешение ниже, чтобы заменить его.</string>
+    <string name="settings_resolution_oversize">Выше, чем у самого экрана: чётче, но медленнее.</string>
+    <string name="preset_change_render_scale">Разрешение: %1$s → %2$s</string>
+    <string name="app_settings_dynamic_color">Динамические цвета (Material You)</string>
+    <string name="app_settings_dynamic_color_hint">Берёт цвета из обоев на Android 12 и новее. Если выключено, приложение использует собственную оранжевую палитру Project Zomboid.</string>
 </resources>

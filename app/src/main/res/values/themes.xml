@@ -1,8 +1,18 @@
 <resources>
-    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/pz_orange</item>
+    <!--
+        Material 3 Expressive (Material Components 1.14). The parent supplies the Expressive shapes,
+        type scale, springs and component styles (buttons, bottom bar, slider, dialogs ...), so none
+        of those are overridden here: only the colour roles, which come from the palette generated
+        from the Project Zomboid orange (md_theme_* in values/colors.xml and values-night/colors.xml).
+
+        Material You: on Android 12+ ZomdroidApplication layers the wallpaper-derived dynamic colours
+        over these roles (switch in App settings). Without it, or before Android 12, the palette
+        below is what is shown. Dark mode is chosen by the DayNight parent from the night qualifier.
+    -->
+    <style name="AppTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/pz_orange_dark</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
         <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
         <item name="colorSecondary">@color/md_theme_secondary</item>
         <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
@@ -22,7 +32,7 @@
         <item name="colorOnSurface">@color/md_theme_onSurface</item>
         <item name="colorSurfaceVariant">@color/md_theme_surfaceVariant</item>
         <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
-        <item name="colorOutline">@color/pz_orange</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
         <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
         <item name="colorSurfaceInverse">@color/md_theme_inverseSurface</item>
         <item name="colorOnSurfaceInverse">@color/md_theme_inverseOnSurface</item>
@@ -48,9 +58,10 @@
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="materialButtonStyle">@style/AppTheme.Button</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="materialCardViewStyle">@style/AppTheme.Card</item>
         <item name="navigationViewStyle">@style/AppTheme.NavigationView</item>
+        <item name="spinnerStyle">@style/AppTheme.Spinner</item>
     </style>
 </resources>

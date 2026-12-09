@@ -74,7 +74,6 @@
 
     <string name="settings_renderer">渲染器</string>
     <string name="settings_vulkan_driver">Vulkan 驱动程序</string>
-    <string name="settings_resolution_scale">分辨率缩放</string>
     <string name="settings_hud">游戏内显示</string>
     <string name="settings_hud_off">关闭</string>
     <string name="settings_hud_fps">仅 FPS</string>
@@ -661,7 +660,6 @@
     <string name="preset_change_renderer">渲染器：%1$s → %2$s</string>
     <string name="preset_change_shrink">纹理缩小：%1$s → %2$s</string>
     <string name="preset_change_jvm_args">Java 参数：已设为推荐值</string>
-    <string name="preset_change_render_scale">分辨率缩放：%1$s → %2$s</string>
     <string name="preset_change_vulkan_driver">Vulkan 驱动：%1$s → %2$s</string>
     <string name="preset_change_memory_saver_on">内存节省：开启</string>
     <string name="preset_change_memory_saver_off">内存节省：关闭</string>
@@ -920,4 +918,22 @@
     <string name="mods_update_link_hint">创意工坊链接或 ID</string>
     <string name="mods_update_link_bad">这里没有创意工坊 ID。</string>
     <string name="mods_workshop_id">创意工坊：%1$s</string>
+    <string name="settings_resolution">分辨率</string>
+    <string name="settings_resolution_aspect">画面比例</string>
+    <string name="settings_resolution_size">尺寸</string>
+    <string name="settings_aspect_native">屏幕</string>
+    <string name="settings_aspect_custom">自定义</string>
+    <string name="settings_resolution_width">宽度</string>
+    <string name="settings_resolution_height">高度</string>
+    <string name="settings_resolution_custom_range">请输入 %1$d 到 %2$d 之间的数字</string>
+    <string name="settings_resolution_full">%1$s（完整）</string>
+    <string name="settings_resolution_stretch">拉伸以填满屏幕</string>
+    <string name="settings_resolution_stretch_hint">关闭：画面保持比例，屏幕其余部分显示为黑色。开启：画面被拉伸以填满屏幕，当两者形状不同时会产生变形。</string>
+    <string name="settings_resolution_summary">以 %1$s 渲染。</string>
+    <string name="settings_resolution_summary_bars">以 %1$s 渲染，显示为 %2$s，四周有黑边。</string>
+    <string name="settings_resolution_summary_legacy">正在使用旧的百分比缩放（%1$d%%），渲染为 %2$s。请在下方选择分辨率以替换它。</string>
+    <string name="settings_resolution_oversize">高于屏幕本身的分辨率：更清晰，但更慢。</string>
+    <string name="preset_change_render_scale">分辨率：%1$s → %2$s</string>
+    <string name="app_settings_dynamic_color">动态取色（Material You）</string>
+    <string name="app_settings_dynamic_color_hint">在 Android 12 及更高版本上从壁纸提取颜色。关闭后，应用使用自带的 Project Zomboid 橙色配色。</string>
 </resources>

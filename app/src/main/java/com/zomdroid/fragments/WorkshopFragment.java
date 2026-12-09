@@ -1,5 +1,6 @@
 package com.zomdroid.fragments;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -350,7 +351,7 @@ public class WorkshopFragment extends Fragment {
         if (titles.size() > MANY_MODS) {
             message = getString(R.string.workshop_download_many, titles.size()) + "\n\n" + message;
         }
-        new AlertDialog.Builder(requireContext())
+        new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(R.string.workshop_download_title, titles.size()))
                 .setMessage(message)
                 .setPositiveButton(R.string.workshop_download_go, (d, w) -> startDownload())

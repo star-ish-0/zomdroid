@@ -11,6 +11,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
 
+import com.google.android.material.color.DynamicColors;
+import com.google.android.material.color.DynamicColorsOptions;
 import com.zomdroid.game.GameInstanceManager;
 
 import java.security.Security;
@@ -25,6 +27,12 @@ public class ZomdroidApplication extends Application {
     public void onCreate() {
         super.onCreate();
         installFullBouncyCastle();
+        // Material You: on Android 12+ the wallpaper's colours replace the palette of AppTheme,
+        // unless the player turned that off in the app settings. Checked for every activity as it
+        // is created, so flipping the switch only needs the screen to be recreated.
+        DynamicColors.applyToActivitiesIfAvailable(this, new DynamicColorsOptions.Builder()
+                .setPrecondition((activity, theme) -> isDynamicColorEnabled(this))
+                .build());
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(@NonNull Activity activity, Bundle savedInstanceState) {
@@ -110,6 +118,17 @@ public class ZomdroidApplication extends Application {
                 LauncherPreferences.requireSingleton().getThemeMode().nightMode);
         CrashHandler.init();
         updateLauncherVersion();
+    }
+
+    /** Whether the wallpaper colours are wanted (default yes). Only has an effect on Android 12+. */
+    public static boolean isDynamicColorEnabled(android.content.Context context) {
+        return context.getSharedPreferences(C.shprefs.NAME, MODE_PRIVATE)
+                .getBoolean(C.shprefs.keys.DYNAMIC_COLOR, true);
+    }
+
+    public static void setDynamicColorEnabled(android.content.Context context, boolean enabled) {
+        context.getSharedPreferences(C.shprefs.NAME, MODE_PRIVATE).edit()
+                .putBoolean(C.shprefs.keys.DYNAMIC_COLOR, enabled).apply();
     }
 
     public static Activity getCurrentActivity() {

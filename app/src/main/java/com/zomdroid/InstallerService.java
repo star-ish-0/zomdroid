@@ -1070,7 +1070,9 @@ public class InstallerService extends Service implements TaskProgressListener {
             // The rest of the memory treatment, in the same place as the RAM figure: the texture
             // budget toggle and the resolution the renderer actually draws at.
             writeLogUtf8(zos, "Memory   : saver " + (settings.isMemorySaver() ? "ON" : "off")
-                    + ", render scale " + String.format(Locale.US, "%.2f", settings.getRenderScale()) + "\n");
+                    + ", " + (settings.getResolution() != null
+                            ? "resolution " + settings.getResolution()
+                            : "render scale " + String.format(Locale.US, "%.2f", settings.getRenderScale())) + "\n");
             // The ETC2 switch decides most of the GPU memory on NG, ZINK and MobileGlues; a report
             // could not tell whether it was on (report 29102026_1311, Mali-G77 on MG).
             writeLogUtf8(zos, "Textures : compression " + (settings.isTextureCompression() ? "ON" : "off") + "\n");

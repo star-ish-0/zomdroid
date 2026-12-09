@@ -1,5 +1,6 @@
 package com.zomdroid;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
@@ -45,7 +46,7 @@ final class HostingOffNotice implements AutoCloseable {
 
     private void poll() {
         if (marker.delete() && !activity.isFinishing()) {
-            new AlertDialog.Builder(activity)
+            new MaterialAlertDialogBuilder(activity)
                     .setTitle(R.string.hosting_off_title)
                     .setMessage(activity.getString(R.string.hosting_off_message,
                             activity.getString(R.string.settings_coop_hosting)))

@@ -1,3 +1,24 @@
+## [Unreleased] - Material You fork, based on 1.5.4
+
+### Main features
+✅ **Direct resolution choices** — the resolution slider in percent is gone. Pick the picture's shape (**Screen**, **16:9**, **21:9**, **4:3**, **16:10** or **Custom**) and then one of its sizes, for example 1280×720, 2560×1080 or 1024×768. *Custom* takes any width and height from 320×200 to 4096×4096.
+
+✅ **Stretch or keep proportions** — with *Stretch to fill the screen* off (the default) the picture keeps its own shape and the rest of the screen stays black, so 4:3 on a 20:9 phone is really 4:3. On, it is stretched over the whole screen. Touch, the on-screen mouse and a real mouse all follow the picture, bars included.
+
+✅ **Material 3 Expressive and Material You** — the interface is rebuilt on `Theme.Material3Expressive` (Material Components 1.14): a palette generated from the Project Zomboid orange, and on Android 12+ the colours of your wallpaper (*App settings → Dynamic colors*, on by default). Tonal cards with larger corners, Material switches and sliders, outlined text fields, rounded dropdowns and dialogs, and the standard Expressive app bar and navigation bar.
+
+---
+
+### Changed
+✅ Instances that were set to a percentage keep working exactly as before until a resolution is picked; the settings screen shows what the percentage amounts to on your screen. The suggested preset now words its change as a resolution too.
+
+---
+
+### Technical
+🛠️ `Resolution` and `RenderGeometry` hold the maths in plain Java with unit tests (`RenderGeometryTest`). `GameActivity` sizes and centres the surface from them.
+
+🛠️ Material Components 1.12.0 → 1.14.0.
+
 ## [1.4.9] - 2026-09-05
 
 ### Main features

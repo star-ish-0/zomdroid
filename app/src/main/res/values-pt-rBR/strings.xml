@@ -74,7 +74,6 @@
 
     <string name="settings_renderer">Renderizador</string>
     <string name="settings_vulkan_driver">Driver Vulkan</string>
-    <string name="settings_resolution_scale">Escala de resolução</string>
     <string name="settings_hud">Exibição no jogo</string>
     <string name="settings_hud_off">Desligado</string>
     <string name="settings_hud_fps">Apenas FPS</string>
@@ -665,7 +664,6 @@
     <string name="preset_change_renderer">Renderizador: %1$s → %2$s</string>
     <string name="preset_change_shrink">Redução de texturas: %1$s → %2$s</string>
     <string name="preset_change_jvm_args">Argumentos Java: definidos para o conjunto recomendado</string>
-    <string name="preset_change_render_scale">Escala de resolução: %1$s → %2$s</string>
     <string name="preset_change_vulkan_driver">Driver Vulkan: %1$s → %2$s</string>
     <string name="preset_change_memory_saver_on">Economia de memória: ligada</string>
     <string name="preset_change_memory_saver_off">Economia de memória: desligada</string>
@@ -926,4 +924,22 @@
     <string name="mods_update_link_hint">Link ou ID do Workshop</string>
     <string name="mods_update_link_bad">Nenhum ID do Workshop aí.</string>
     <string name="mods_workshop_id">Workshop: %1$s</string>
+    <string name="settings_resolution">Resolução</string>
+    <string name="settings_resolution_aspect">Proporção</string>
+    <string name="settings_resolution_size">Tamanho</string>
+    <string name="settings_aspect_native">Tela</string>
+    <string name="settings_aspect_custom">Personalizada</string>
+    <string name="settings_resolution_width">Largura</string>
+    <string name="settings_resolution_height">Altura</string>
+    <string name="settings_resolution_custom_range">Digite um número de %1$d a %2$d</string>
+    <string name="settings_resolution_full">%1$s (completa)</string>
+    <string name="settings_resolution_stretch">Esticar para preencher a tela</string>
+    <string name="settings_resolution_stretch_hint">Desligado: a imagem mantém as proporções e o resto da tela fica preto. Ligado: ela é esticada para preencher a tela, o que a distorce quando os dois formatos são diferentes.</string>
+    <string name="settings_resolution_summary">Renderiza em %1$s.</string>
+    <string name="settings_resolution_summary_bars">Renderiza em %1$s, exibida em %2$s com barras pretas ao redor.</string>
+    <string name="settings_resolution_summary_legacy">Usa a antiga escala em porcentagem (%1$d%%), que renderiza em %2$s. Escolha uma resolução abaixo para substituí-la.</string>
+    <string name="settings_resolution_oversize">Maior que a própria tela: mais nítida, porém mais lenta.</string>
+    <string name="preset_change_render_scale">Resolução: %1$s → %2$s</string>
+    <string name="app_settings_dynamic_color">Cores dinâmicas (Material You)</string>
+    <string name="app_settings_dynamic_color_hint">Usa as cores do seu papel de parede no Android 12 ou mais recente. Desligado, o app usa a própria paleta laranja de Project Zomboid.</string>
 </resources>

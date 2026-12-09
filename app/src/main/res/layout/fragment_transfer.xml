@@ -13,15 +13,13 @@
         android:paddingBottom="8dp">
 
         <!-- Banner -->
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="110dp"
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="12dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-            app:cardCornerRadius="12dp"
             app:cardElevation="4dp">
 
             <FrameLayout
@@ -42,7 +40,7 @@
                     android:background="@drawable/banner_gradient_overlay"
                     android:visibility="invisible" />
             </FrameLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Instance -->
         <com.google.android.material.card.MaterialCardView

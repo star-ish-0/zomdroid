@@ -1,7 +1,8 @@
 package com.zomdroid;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.app.Activity;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.graphics.Color;
@@ -95,7 +96,7 @@ final class CoopInternetView {
             activity.addContentView(bar, params);
             label.setOnClickListener(view -> {
                 if (dialog != null) dialog.dismiss();
-                dialog = new AlertDialog.Builder(activity).setTitle(R.string.coop_internet_title).setMessage(message)
+                dialog = new MaterialAlertDialogBuilder(activity).setTitle(R.string.coop_internet_title).setMessage(message)
                         .setPositiveButton(android.R.string.ok, null)
                         .setNeutralButton(R.string.coop_internet_copy, (d, which) -> {
                             ClipboardManager clipboard = activity.getSystemService(ClipboardManager.class);

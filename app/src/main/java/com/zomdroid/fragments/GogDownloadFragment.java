@@ -1,7 +1,8 @@
 package com.zomdroid.fragments;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -471,7 +472,7 @@ public class GogDownloadFragment extends Fragment implements GogDownloadQueue.Li
     // ---- All-files access: the same dialog the Steam screen shows, for the same folder ----
     private boolean ensureAllFilesAccess() {
         if (Environment.isExternalStorageManager()) return true;
-        new AlertDialog.Builder(requireActivity())
+        new MaterialAlertDialogBuilder(requireActivity())
                 .setTitle(R.string.steam_dl_storage_title)
                 .setMessage(R.string.steam_dl_storage_message)
                 .setPositiveButton(R.string.steam_dl_grant, (d, w) -> requestAllFilesAccess())

@@ -4,6 +4,14 @@
 
 # Zomdroid
 
+> [!IMPORTANT]
+> **This is a fork of [udarmolota/zomdroid](https://github.com/udarmolota/zomdroid) at release 1.5.4.** It changes two things: the interface is rebuilt on
+> **Material 3 Expressive / Material You**, and the resolution is chosen **directly**
+> (16:9, 21:9, 4:3, 16:10, the screen's own shape or a custom size) instead of as a percentage.
+> See the top of the [CHANGELOG](CHANGELOG.md). Everything else is the upstream project; the
+> notes on where to download and how to verify a build below are about the upstream releases,
+> which this fork does not publish.
+
 **Zomdroid** is a launcher for [Project Zomboid](https://projectzomboid.com) on mobile Android devices.
 
 > [!NOTE]

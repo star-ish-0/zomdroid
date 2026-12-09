@@ -1,6 +1,7 @@
 package com.zomdroid;
 
-import android.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import androidx.appcompat.app.AlertDialog;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.os.*;
@@ -102,10 +103,10 @@ public final class DedicatedServerActivity extends AppCompatActivity {
         advanced = button(form, R.string.ds_advanced, this::editConfiguration);
         start = button(page, R.string.ds_start, this::startServer);
         save = button(page, R.string.ds_save, () -> send(DedicatedServerService.SAVE));
-        stop = button(page, R.string.ds_stop, () -> new AlertDialog.Builder(this)
+        stop = button(page, R.string.ds_stop, () -> new MaterialAlertDialogBuilder(this)
                 .setMessage(R.string.ds_stop_confirm).setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.ds_stop, (d, w) -> send(DedicatedServerService.STOP)).show());
-        force = button(page, R.string.ds_force, () -> new AlertDialog.Builder(this)
+        force = button(page, R.string.ds_force, () -> new MaterialAlertDialogBuilder(this)
                 .setMessage(R.string.ds_force_confirm).setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.ds_force, (d, w) -> send(DedicatedServerService.FORCE)).show());
         force.setVisibility(android.view.View.GONE);
@@ -195,7 +196,7 @@ public final class DedicatedServerActivity extends AppCompatActivity {
                 throw new IOException(getString(R.string.ds_need_libraries));
             if (profile != null && profile.name.equals(name.getText().toString().trim())
                     && !profile.config(".ini").exists() && !confirmedNewWorld) {
-                new AlertDialog.Builder(this).setMessage(getString(R.string.ds_new_world_confirm, profile.name))
+                new MaterialAlertDialogBuilder(this).setMessage(getString(R.string.ds_new_world_confirm, profile.name))
                         .setNegativeButton(android.R.string.cancel, null)
                         .setPositiveButton(R.string.ds_new_world_create, (d, w) -> { confirmedNewWorld = true; startServer(); })
                         .show();
@@ -213,14 +214,14 @@ public final class DedicatedServerActivity extends AppCompatActivity {
     private void editConfiguration() {
         if (DedicatedServerService.active(this)) return;
         String[] suffixes = {".ini", "_SandboxVars.lua", "_spawnregions.lua"};
-        new AlertDialog.Builder(this).setTitle(R.string.ds_advanced).setItems(suffixes, (dialog, which) -> {
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.ds_advanced).setItems(suffixes, (dialog, which) -> {
             try {
                 if (profile == null || !profile.name.equals(name.getText().toString().trim())) throw new IOException(getString(R.string.ds_load_first));
                 DedicatedServerProfile editing = profile;
                 EditText text = new EditText(this); text.setText(editing.read(suffixes[which]));
                 text.setGravity(android.view.Gravity.TOP); text.setMinLines(8); text.setTextSize(12);
                 ScrollView scroll = new ScrollView(this); scroll.addView(text);
-                new AlertDialog.Builder(this).setTitle(editing.name + suffixes[which]).setView(scroll)
+                new MaterialAlertDialogBuilder(this).setTitle(editing.name + suffixes[which]).setView(scroll)
                         .setNegativeButton(android.R.string.cancel, null).setPositiveButton(R.string.ds_save_config, (d, w) -> {
                             try {
                                 if (DedicatedServerService.active(this)) throw new IOException(getString(R.string.ds_busy));
@@ -313,7 +314,7 @@ public final class DedicatedServerActivity extends AppCompatActivity {
         Properties p = new Properties(); try (InputStream in = new FileInputStream(file)) { p.load(in); } catch (IOException ignored) { } return p;
     }
     private void detach() { if (bound) { unbindService(connection); bound = false; } server = null; }
-    private void showError(Exception e) { new AlertDialog.Builder(this).setTitle(R.string.ds_failed).setMessage(e.getMessage()).setPositiveButton(android.R.string.ok, null).show(); }
+    private void showError(Exception e) { new MaterialAlertDialogBuilder(this).setTitle(R.string.ds_failed).setMessage(e.getMessage()).setPositiveButton(android.R.string.ok, null).show(); }
     @Override protected void onResume() { super.onResume(); resumed = true; if (profileNames != null) refreshProfiles(); handler.post(refresh); }
     @Override protected void onPause() { resumed = false; handler.removeCallbacks(refresh); detach(); super.onPause(); }
     @Override protected void onDestroy() { handler.removeCallbacksAndMessages(null); if (internet != null) internet.close(); super.onDestroy(); }

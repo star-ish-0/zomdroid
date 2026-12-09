@@ -1,0 +1,4 @@
+<resources>
+    <!-- Dark icons on the (transparent) system bars: yes in the light theme, no in the dark one. -->
+    <bool name="light_system_bars">true</bool>
+</resources>

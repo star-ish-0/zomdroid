@@ -8,7 +8,7 @@ import com.zomdroid.LauncherPreferences.VulkanDriver;
 
 /**
  * Launch settings owned by one game instance: renderer, Vulkan driver, JVM arguments, environment
- * variables, render scale, debug, memory saver, quick-save backup and the on-screen controls
+ * variables, resolution (a direct size, or the old scale), debug, memory saver, quick-save backup and the on-screen controls
  * toggles. Each instance keeps its own, so a Build 41 instance can sit on GL4ES with modest JVM
  * arguments while a Build 42 one runs ZINK with a 2 GB heap.
  *
@@ -155,10 +155,44 @@ public class InstanceSettings {
         return prefs.getFloat(keyPrefix + "render_scale", global.getRenderScale());
     }
 
+    /**
+     * Render at a fraction of the screen (the old percentage). This is also the way back from a
+     * direct {@link Resolution}: it clears the chosen one, so the suggested preset, which is
+     * defined as a scale, takes effect on an instance that had picked a resolution.
+     */
     public void setRenderScale(float renderScale) {
         prefs.edit()
                 .putFloat(keyPrefix + "render_scale", Math.clamp(renderScale, 0.25f, 1.f))
+                .remove(keyPrefix + "res_aspect")
                 .apply();
+    }
+
+    /**
+     * The direct resolution the player picked, or null while the instance still renders at a
+     * fraction of the screen ({@link #getRenderScale()}). Nothing to migrate: an instance from
+     * before the resolution list has no {@code res_aspect} key and keeps its old scale.
+     */
+    public Resolution getResolution() {
+        Resolution.Aspect aspect = Resolution.Aspect.fromId(prefs.getString(keyPrefix + "res_aspect", null));
+        if (aspect == null) return null;
+        return Resolution.of(aspect,
+                prefs.getInt(keyPrefix + "res_width", 0),
+                prefs.getInt(keyPrefix + "res_height", 0),
+                prefs.getBoolean(keyPrefix + "res_stretch", false));
+    }
+
+    /** Choose a direct resolution; null goes back to the scale of {@link #getRenderScale()}. */
+    public void setResolution(Resolution resolution) {
+        SharedPreferences.Editor editor = prefs.edit();
+        if (resolution == null) {
+            editor.remove(keyPrefix + "res_aspect");
+        } else {
+            editor.putString(keyPrefix + "res_aspect", resolution.aspect.id)
+                    .putInt(keyPrefix + "res_width", resolution.width)
+                    .putInt(keyPrefix + "res_height", resolution.height)
+                    .putBoolean(keyPrefix + "res_stretch", resolution.stretch);
+        }
+        editor.apply();
     }
 
     // --- Toggles ----------------------------------------------------------------------------
